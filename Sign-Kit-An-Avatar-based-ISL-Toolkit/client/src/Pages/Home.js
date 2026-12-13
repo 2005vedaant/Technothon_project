@@ -9,6 +9,7 @@ import Masthead from "../Components/Home/Masthead";
 import { useAuth } from "../context/AuthContext";
 import WelcomeCinematic from "../Components/Home/WelcomeCinematic";
 import { useSharedScroll } from "../Components/Home/useSharedScroll";
+import { ACCOUNT_API_URL } from "../Config/config";
 
 function Home() {
   const { user } = useAuth();
@@ -21,7 +22,7 @@ function Home() {
       try {
         if (!user) return;
         const token = user.token ?? (await user.getIdToken?.());
-        const response = await fetch(`${process.env.REACT_APP_API_URL}/api/users/me`, {
+        const response = await fetch(`${ACCOUNT_API_URL}/api/users/me`, {
           method: "GET",
           headers: { Authorization: `Bearer ${token}` },
         });

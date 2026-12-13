@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import './Feedback.css';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
+import { ACCOUNT_API_URL } from '../Config/config';
 
 function Feedback() {
   const { user, firebaseUser } = useAuth();
@@ -30,7 +31,7 @@ function Feedback() {
         return;
       }
       const token = await firebaseUser.getIdToken();
-      const response = await axios.post('/api/feedback', {
+      const response = await axios.post(`${ACCOUNT_API_URL}/api/feedback`, {
         expression: rating,
         feedback_text: comments.trim()
       }, {

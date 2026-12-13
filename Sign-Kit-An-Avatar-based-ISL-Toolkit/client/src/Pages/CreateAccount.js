@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './CreateAccount.css';
+import { ACCOUNT_API_URL } from '../Config/config';
 
 const CreateAccount = () => {
   const navigate = useNavigate();
@@ -66,12 +67,12 @@ const CreateAccount = () => {
       // Diagnostic logs
       console.log('[SIGNUP] Firebase user created:', authUser.id);
       console.log('[SIGNUP] Firebase email:', authUser.email);
-      console.log('[SIGNUP] API URL:', process.env.REACT_APP_API_URL);
+      console.log('[SIGNUP] API URL:', ACCOUNT_API_URL);
       console.log('[SIGNUP] About to call POST /api/users');
       console.log('[SIGNUP] ID token obtained');
 
-      console.log('[CreateAccount] Sending profile to backend:', `${process.env.REACT_APP_API_URL}/api/users`);
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/users`, {
+      console.log('[CreateAccount] Sending profile to backend:', `${ACCOUNT_API_URL}/api/users`);
+      const response = await fetch(`${ACCOUNT_API_URL}/api/users`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
