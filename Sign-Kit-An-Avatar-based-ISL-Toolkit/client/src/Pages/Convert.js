@@ -73,7 +73,7 @@ const getSourceLanguageCode = (lang) => {
   return base;
 };
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+const API_URL = process.env.REACT_APP_ML_API_URL || 'https://signbridge-ml-gateway.onrender.com';
 
 function Convert() {
   const [text, setText] = useState("");
@@ -341,10 +341,10 @@ function Convert() {
         setStatus(`Translating from ${sourceLang.toUpperCase()} to English (NLLB-200)…`);
         try {
           console.log('[VOICE-STT] Translation request:', { text: transcript, sourceLanguage: sourceLang });
-          const transRes = await fetch(`${API_URL}/api/translate-to-english`, {
+          const transRes = await fetch(`${API_URL}/translate-to-english`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ text: transcript, sourceLanguage: sourceLang }),
+            body: JSON.stringify({ text: transcript, source_language: sourceLang }),
           });
           const transResult = await transRes.json();
           if (!transRes.ok) {
