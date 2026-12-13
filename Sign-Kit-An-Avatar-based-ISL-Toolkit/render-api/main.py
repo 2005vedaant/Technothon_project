@@ -1,9 +1,10 @@
-import os
+﻿import os
 import tempfile
 from pathlib import Path
 
 import gradio_client
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
@@ -15,6 +16,17 @@ HF_SPACE = os.getenv(
 client = gradio_client.Client(HF_SPACE)
 
 app = FastAPI(title="SignBridge AI ML Gateway")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://signbridge-ai-1j1.pages.dev",
+        "http://localhost:3000"
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 class TranslationRequest(BaseModel):
@@ -105,3 +117,4 @@ def text_to_speech(text: str = Form(...)):
 
     except Exception as e:
         raise HTTPException(status_code=502, detail=str(e))
+
